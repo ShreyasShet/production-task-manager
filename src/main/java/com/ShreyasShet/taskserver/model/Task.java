@@ -5,7 +5,6 @@ import java.time.Instant;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
 
 @Entity
 public class Task {
@@ -14,7 +13,6 @@ public class Task {
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     public Integer id;
     @Column(nullable = false)
-    @NotBlank(message = "Title is required")
     public String title;
     @Column(nullable = false, columnDefinition = "varchar(20) check (status in ('planned','in-progress','done'))")
     public String status;

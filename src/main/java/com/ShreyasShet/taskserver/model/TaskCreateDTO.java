@@ -3,9 +3,9 @@ package com.ShreyasShet.taskserver.model;
 import jakarta.validation.constraints.NotBlank;
 
 public class TaskCreateDTO {
-    @NotBlank(message = "title is required")
+    @NotBlank(message = "Title is required")
     private String title;
-    private String status;
+    private String status;          //newly created task should start as planned hence nullable
     private String description;
 
     public String getTitle() { return title; }
